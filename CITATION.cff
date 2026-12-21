@@ -1,14 +1,12 @@
 cff-version: 1.2.0
-message: "If you use this dataset, please cite it using the metadata below."
+message: "Please cite this version of the dataset when using the revised results."
 title: "Fixed axle split rear torque vectoring data"
 type: dataset
-version: "1.1.0"
+version: "2.1.0"
 authors:
   - given-names: Longjie
     family-names: Ren
     orcid: "https://orcid.org/0009-0009-0286-5474"
   - given-names: Lin
     family-names: Chen
-
-date-released: 2026-11-08
-url: "https://github.com/jskbpower/fixed-axle-split-torque-vectoring-data/releases/tag/v1.1.0"
+url: "https://github.com/jskbpower/fixed-axle-split-torque-vectoring-data"

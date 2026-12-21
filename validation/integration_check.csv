@@ -1,0 +1,6 @@
+﻿model,road,n,tick_1ms,tick_half_ms,changed
+reduced,dry,381,0,0,0
+reduced,step,381,138,138,0
+reduced,left,381,95,95,0
+reduced,right,381,119,119,0
+reduced,ramp,381,0,0,0

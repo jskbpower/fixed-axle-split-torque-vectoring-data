@@ -1,0 +1,7 @@
+﻿circuit,trajectory_id,strategy,interior_points,above_50,nonoverlap,peak_Nm
+suzuka,r1t_026,constant_dry,5802,34,16,317.05398926873704
+suzuka,r1t_027,fitted_dry,5802,11,8,241.3809751880276
+nuerburgring,r1t_032,constant_dry,5145,33,16,336.5069531062827
+nuerburgring,r1t_033,fitted_dry,5145,7,6,104.35407417027977
+sepang,r1t_038,constant_dry,5538,25,10,380.95825655783983
+sepang,r1t_039,fitted_dry,5538,7,6,91.82935286168367

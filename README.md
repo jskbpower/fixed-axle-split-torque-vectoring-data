@@ -1,89 +1,74 @@
 # Fixed axle split rear torque vectoring data
 
-This repository contains the numerical data for *Rear Torque Vectoring Feedforward for Lap Time Optimisation with a Fixed Axle Split in a Three Motor Electric Vehicle* by Longjie Ren and Lin Chen. The vehicle model uses a fixed 35% front share of positive drive torque. Uniform road friction is 0.92 for dry and 0.60 for wet. Zhejiang, Shanghai, Milford and Madrid are the development circuits. Suzuka, Nürburgring and Sepang are held out.
+Numerical records for the revised article *Rear Torque Vectoring Feedforward for Lap Time Optimisation with a Fixed Axle Split in a Three Motor Electric Vehicle*, by Longjie Ren and Lin Chen. Version 2.1.0 provides the revised comparison with tyre aligning moments and constraints at the three interior collocation points in each interval.
 
-## Files
+The front axle receives 35% of positive drive torque. The two rear motors share the residual 65%. The study uses two uniform friction multipliers, 0.92 and 0.60. Zhejiang, Shanghai, Milford and Madrid supplied the calibration runs. Suzuka, Nürburgring and Sepang were held out. All times refer to this simulation model.
 
-| Path | Contents |
-| --- | --- |
-| `results/dry_gain.csv` | 35 dry laps with equal rear torque, fixed G = 2, fitted scalar G, the 16-coefficient dry map or free rear torque bias. |
-| `results/surface_transfer.csv` | 84 principal dry/wet entries for 77 distinct trajectories. The dry map and dry matched calibration share the same seven trajectories. |
-| `results/held_out_structure.csv` | 54 trajectories for the same-coefficient-count comparison, including the equal, fitted scalar and rear-free references. |
-| `results/cg_height.csv` | Seven-circuit dry comparison at 0.400, 0.495 and 0.600 m. |
-| `results/parameter_transfer.csv` | Zhejiang and Shanghai cases for centre-of-gravity height, mass and coupled front weight/roll shares. |
-| `results/teacher_structure_errors.csv` | Teacher error for the two structures under the three regularisation choices. |
-| `calibration/teacher_{dry,wet,pooled}.csv` | 4500 dry samples, 4103 wet samples, and their 8603-row pooled fit input with rebalanced weights. |
-| `calibration/bernstein_coefficients.csv` | Three principal, six common-curvature and one parameter-transfer 4 × 4 matrices, with speed basis index `i` and rear axle torque basis index `j`. |
-| `calibration/scalar_gains.csv` | The fixed and fitted scalar gains. |
-| `trajectories/index.csv` | 268 distinct archived trajectories across the result tables, with file names, dimensions, lap times and SHA-256 checksums. |
-| `trajectories/*.npz` | Numerical mesh-node and Legendre-point arrays in physical units. |
-| `diagnostics/*.csv` | Recorded per-trajectory check values, tolerances and outcomes for the principal and held-out comparisons. |
-| `verify_data.py` | Recomputes the article's headline differences, retention values and diagnostic counts and checks each trajectory file. |
+## Start here
 
-## Results and strategies
+- `results/surface_transfer.csv` identifies the 70 principal laps. Join it to `trajectories/index.csv` and `diagnostics/full_collocation.csv` on `trajectory_id`. Use the file field, as the identifiers are stable study keys with gaps.
+- `results/summary.csv` gives the development, held-out and seven-circuit totals. Use the `held_out` rows to reproduce the primary comparison. Lap time excludes numerical penalties. Objective values include them.
+- `additional/index.csv` identifies 39 separate laps for numerical and conventional-controller checks. Eighteen use the updated vehicle equations. The other 21 document the change of formulation before the addition of aligning moments.
+- `checks/` contains the revision history, two held-out mesh tests, a constraint comparison on dry Suzuka, a power check and 62 paired short replays. Its 18 trajectory files represent ten extra grid runs and eight branch records. The four branches retaining interior limits reuse the corresponding principal solutions. Keep the four relaxed solutions out of the principal comparison.
+- `DATA_DICTIONARY.md` explains units, labels, array order and diagnostic limits. `tables.csv` lists the number of records and fields in each study table.
+- The code under `scripts/` checks recorded data and refits control laws. It does not require a MATLAB installation, a vehicle simulator or a lap optimiser.
 
-The comparison tables join to the trajectory index on `trajectory_id`. Repeated entries and shared references can use one ID. Each study table defines its own paired equal and rear-free reference laps. The lap time is the integrated time. The objective, where provided, also includes the numerical penalties. A blank field indicates that the quantity is not recorded in that summary table.
+## Results on the three held-out circuits
 
-- `equal` sets the rear torque difference to zero. `free` leaves it free within the specified vehicle model and fixed axle split.
-- `fixed_g2` and `constant` are the historical fixed G = 2 and teacher-fitted scalar, respectively.
-- In the principal comparison, `fitted_dry` uses the dry map, `fitted_special` uses the map matched to the evaluation surface, and `fitted_joint` uses the pooled map.
-- In the held-out comparison, `longitudinal_simple_*` is the load transfer structure. `steering_only_*` is the simplified steering-angle structure. The suffix `joint` denotes pooled calibration. These six coefficient sets use the common output-curvature rule.
-- In the parameter comparisons, `fitted_frozen` and `fitted_updated` use the same principal dry coefficients. Their physical load factors use nominal and updated parameters, respectively. `constant_frozen` and `constant_updated` apply the same distinction to the fitted scalar. `steering` uses the frozen simplified dry structure from the original coefficient-regularised fit, recorded under the parameter-transfer batch.
-- `h400`, `h495` and `h600` are heights in mm. `m2300` and `m2700` are masses in kg with fixed yaw inertia. `f400` and `f600` correspond to 40% and 60% front static weight and lateral load transfer shares, changed together. `nominal` uses 2503 kg, 0.495 m and 50% front static weight and lateral load transfer shares.
+Savings are relative to equal rear torque on the same surface. For retention, divide the summed savings by the sum saved by free rear allocation on the same circuits, then multiply by 100. Sum before rounding. Negative entries mean a longer total time.
 
-Saving is relative to equal rear torque at the same circuit and evaluation condition. Aggregate retention is the sum of strategy savings divided by the sum of rear-free savings, multiplied by 100. Compute sums before rounding. Teacher rows contain the values and distance weights used for the fit. Rear difference is rear-right minus rear-left torque. Wheel speed columns use rad/s.
+| Evaluation road | Calibration and allocation | Saving (s) | Retained (%) |
+| --- | --- | ---: | ---: |
+| Dry | Dry constant | 1.769 | 41.64 |
+| Dry | Dry gain map | 2.316 | 54.51 |
+| Dry | Free rear allocation | 4.249 | 100.00 |
+| Wet | Dry constant | −1.222 | −19.22 |
+| Wet | Dry gain map | 2.141 | 33.66 |
+| Wet | Wet constant | 4.146 | 65.18 |
+| Wet | Wet gain map | 5.621 | 88.37 |
+| Wet | Free rear allocation | 6.361 | 100.00 |
 
-## Trajectory array schema
+## Numerical comparisons
 
-| Key | Shape | Meaning |
-| --- | --- | --- |
-| `distance_m` | (N,) | Centreline distance at mesh nodes, including both endpoints. |
-| `curvature_per_m` | (N,) | Centreline curvature at mesh nodes. |
-| `time_s` | (N,) | Integrated time from the lap start. |
-| `state` | (10, N) | Physical vehicle states in the order listed below. |
-| `control` | (5, N) | Physical control channels in the order listed below. |
-| `load_transfer` | (2, N) | Algebraic longitudinal and lateral load transfer, in N. |
-| `collocation_distance_m` | (3(N−1),) | Three interior points per interval in interval order. |
-| `collocation_state` | (10, 3(N−1)) | Physical states at those interior points, in the same channel order as `state`. |
+| Case | Nominal 3 m | Finer 1.5 m | Alternative 3 m start |
+| --- | ---: | ---: | ---: |
+| Dry Suzuka, constant minus map (s) | 0.116062 | 0.106481 | 0.178843 |
+| Wet Sepang, constant minus map (s) | 0.557647 | 0.568019 | — |
+| Dry Suzuka, map retention (%) | 47.60 | 51.57 | — |
+| Wet Sepang, map retention (%) | 93.42 | 94.10 | — |
 
-State order is longitudinal and lateral speed (m/s), yaw rate (rad/s), lateral offset (m), heading error (rad), wheel speeds (rad/s) for front left, front right, rear left and rear right, and battery state of charge (fraction). Control order is total positive drive torque (N·m), signed total brake torque (N·m, nonpositive), front road-wheel steering angle (rad), aerodynamic input (fixed at zero), and rear torque difference (N·m). The interior points are stored in increasing distance, with three consecutive points per interval.
+The alternative start repeats only the constant and the map. The equal and free laps were reoptimised for each finer grid. A dash means the comparison was not run. These measurements quantify sensitivity of local solutions on two circuits.
 
-The original discrete acceptance and the supplementary diagnostics are reported separately. The principal set has 77/77 original passes and 0/77 complete supplementary passes. The held-out structure set has 54/54 original passes and 0/54 complete supplementary passes. The dynamics and continuity row records a scaled equation residual. Other path checks report scaled excesses. The input slew row counts an all-channel pass using the stored maximum and a tolerance of 0.05 in each corresponding physical unit. The published table omits a single magnitude for the mixed-unit slew row. The stored trajectories are local discrete solutions. Continuous feasibility between nodes remains unverified.
+On dry Suzuka, a separate test removed only the interior path and slew constraints. Both versions retained dynamics at the three interior points in each interval. Reinstating the limits reduced the saving over equal torque from 1.603 to 0.776 s for the map, and from 1.640 to 1.631 s for free allocation. Map retention fell from 97.74% to 47.60%. The time difference between the two feedforward laws changed by 0.003 s. Each relaxed solution violated some of the omitted limits. Tables S16 and S17 separate historical changes from this within-model comparison.
 
-## Check the data
+## Running the checks
 
-Install NumPy in your Python environment, then run:
+Use an extracted copy with Python 3.11. The checks were run with Python 3.11.5, NumPy 1.24.3 and SciPy 1.11.1. Run the following from the directory containing this file. Leave assertions enabled. Preserve line endings for checksum verification.
 
-```bash
-python verify_data.py
+```sh
+python -m pip install -r requirements.txt
+python -B scripts/check_cases.py
+python -B scripts/check_additional.py
+python -B scripts/check_grid.py
+python -B scripts/check_yaw_balance.py
+python -B scripts/check_fit.py
+python -B scripts/refit_coefficients.py
+python -B scripts/check_manoeuvres.py
+python -B scripts/check_comparisons.py
+python -B scripts/check_switch.py
+python -B scripts/check_replay.py
 ```
 
-The checks run on the exported records. Re-solving the original lap optimisation requires the original model and solver configuration. Use the article and its Supplemental Material for the method, parameter values and acceptance definitions. The citation metadata are in `CITATION.cff`.
+- The first check verifies the size and SHA-256 digest of each file listed in `manifest_sha256.csv`. The manifest omits itself. It then integrates the 70 recorded trajectories, checks motor limits and pedal overlap and evaluates the allocation laws. The next checks cover the additional laps, event counts, response statistics, comparisons at common stations and matched inputs.
+- The yaw check reconstructs the cubic yaw-rate history over each interval, differentiates it at each of the 356,610 internal points and verifies the moment balance using the exported force-moment and aligning-moment histories.
+- Refitting uses the archived free-allocation trajectories. It prints 20 solutions, comprising the full fit and four leave-one-development-circuit-out fits for each law and road. Check the predictions and loss as well as the coefficients, since different numerical libraries can return slightly different parameters on flat portions of the loss.
+- The manoeuvre script recomputes steering differences, paired yaw increments and step sensitivity for the three vehicle manoeuvres. Primary transient statistics are also reproduced from the exported time histories. The code uses the recorded results for the smaller integration step.
+- The three additional scripts check the mesh, historical and power summaries, the four paired constraint tests and the short replay records. The last script reconstructs the common driver inputs and both constrained torque sequences, then checks response differences at two integration steps.
 
-## Additions in v1.1.0
+## Scope
 
-The original main-study data and frozen coefficients are unchanged. This release adds the evidence reported in Supplemental Material S6 and S7. The original v1.0.0 tag remains available.
+Version 1.1.0 records the original discretisation. Here, the original 77-lap diagnostic, 63 matched historical cases and the intermediate dry runs have separate identifiers or files. In particular, the first four steps in Table S16 track changes before the vehicle model was updated. Within those steps the appropriate baseline is in `diagnostics/historical_baseline.csv`. The last row is the current calculation. Changing the vehicle equations also changes the fitted parameters and can change the local solution.
 
-| Path | Supplemental evidence |
-| --- | --- |
-| `results/zhejiang_mesh.csv` | Eight entries for Table S20: fitted scalar and 16-coefficient laws on nominal 1, 1.5, 3 and 6 m meshes. The two 3 m trajectories are shared with the principal data. |
-| `results/zhejiang_restarts.csv` | Four trajectories for Table S21, on the same nominal 1 m mesh with matched tightened settings and two initialisation routes. |
-| `results/calibration_fairness.csv` | Six schemes, each with full-data, four development-circuit hold-outs and pooled leave-one-out metrics (36 rows). Table S22 uses the full and pooled metrics. |
-| `calibration/fairness_coefficients.csv` | Thirty parameter sets: six schemes times five training splits. Scalar sets have one coefficient with blank i/j; surfaces have a 4 × 4 matrix in the existing basis order. |
-| `calibration/fairness_predictions.csv` | Full-data and out-of-fold predictions for each scheme on all 4500 dry teacher samples. Join to `teacher_dry.csv` by circuit and s_m; sample_id is a one-based row identifier. |
-| `diagnostics/frozen_projection.csv` | Difference between the two projections for the original frozen scalar and surface, and the fraction with rear-request reduction greater than 0.01 N·m. |
-| `verify_supplement.py` | Recomputes Tables S20–S22 from the exported data and checks coefficients, joins, diagnostics and the file manifest. |
-| `manifest_sha256.csv` | SHA-256 and byte size of every release file except the manifest itself. |
+The allocation rule is imposed at the mesh nodes. Linear interpolation supplies the control for each interior point. Re-evaluating the nonlinear law there can give a different torque. The package reports these discrepancies. Passing the checks at a finite set of points establishes neither feasibility at all continuous times nor global optimality. The archived problem residuals come from the solver and the study verification tools. Public scripts read those fields, check them against the acceptance thresholds and recompute the quantities listed above.
 
-The mesh set has 8/8 original acceptance passes and 0/8 complete supplementary passes; the restart set has 4/4 and 0/4, respectively. These counts are separate from the original 77 and 54 trajectory comparisons. The release contains 268 unique trajectories: the original 258 plus 10 new trajectories. Mesh spacing and solver path affect the saving; these are local discrete solutions, not a demonstration of mesh independence or continuous feasibility. Only the selected, reported S6 results are included.
-
-For S7, variant names identify scalar/surface, the projection used during training (`preserve` or `derate`), and regularisation (`none` or `prior`). All reported predictions and metrics use the same request-preserving evaluation projection. Full-data fits use all four development circuits; leave-one-out predictions exclude the evaluated development circuit from training. These folds are not the three completely held-out test circuits. Distance weights enter fitting; the published error metrics are unweighted across the evaluated samples. The loss uses soft_l1 with scale 0.04 and residual sqrt(weight) × torque error / 2500. Nonnegative coefficients are used. The prior schemes add sqrt(0.001) × (coefficient − prior) to the residual, with a nonnegative ridge prior at lambda 0.1. Model selection uses the training objective only.
-
-The fairness coefficients are diagnostic calibrations and have not been evaluated in lap-time optimisation. They do not replace the historical frozen coefficients or support a new lap-time claim. In particular, the 1.961 s main-study difference is between the original controllers; it cannot be attributed solely to parameter count.
-
-Run `python verify_data.py` to check both the original and added evidence. The package contains numerical data and lightweight verification scripts only. It does not contain the MLTP optimisation program, solver implementation, private source snapshots, manuscript files or editorial correspondence.
-
-## 中文索引
-
-`results` 是圈时与教师误差表，`calibration` 是教师样本和冻结系数，`trajectories` 是节点及配点轨迹，`diagnostics` 是两批逐条验收诊断。用 `trajectory_id` 关联。运行 `verify_data.py` 可核对圈时收益、两批验收计数和轨迹文件校验值。
-
+The three manoeuvres use numerical vehicle models. The circle compares trims at common targets. The steering cycle and acceleration in a bend replay the same prescribed commands. These tests do not measure an experimental lap time or a closed-loop lap with a tracking driver. The tyre identification files, simulator models, commercial libraries and lap optimisation program are excluded. The numerical records and scripts support an independent check of the reported comparisons and calibration.

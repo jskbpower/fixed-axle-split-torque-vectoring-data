@@ -1,0 +1,71 @@
+file,rows,fields,headers
+additional/index.csv,39,21,trajectory_id | study | surface | circuit | method | spacing_m | mesh_nodes | collocation_points | lap_time_s | objective | regularisation | solver_status | max_constraint_violation | max_stationarity | max_complementarity | node_flags | interior_flags | max_pedal_product | file | sha256 | yaw_model
+calibration/bernstein_coefficients.csv,32,6,batch | surface | structure | i | j | coefficient
+calibration/circuits.csv,7,6,circuit | role | length_m | intervals | mean_spacing_m | reference_length_m
+calibration/constant.csv,2,2,surface | gain
+calibration/factors_at_fixed_inputs.csv,98,5,road | factor | gain | term | coefficient
+calibration/training_and_validation.csv,40,7,surface | strategy | subset | sample | n | MAE_Nm | RMSE_Nm
+checks/derating_knots.csv,21,2,soc | multiplier
+checks/grid_common.csv,5717,5,circuit | comparison | common_s_m | primary_gain_s | alternate_gain_s
+checks/grid_interpolation.csv,10,6,trajectory_id | peak_node_Nm | mean_interior_Nm | p95_interior_Nm | peak_interior_Nm | above_50Nm
+checks/grid_local.csv,3,8,circuit | comparison | points | base_s | alternate_s | end_change_s | peak_abs_change_s | at_m
+checks/grid_pairs.csv,5,12,circuit | surface | variant | spacing_m | scalar_minus_map_s | difference_change_s | scalar_minus_map_objective | scalar_saving_s | map_saving_s | free_saving_s | retention_pct | change_pp
+checks/grid_runs.csv,18,27,trajectory_id | circuit | surface | variant | strategy | reference_id | nominal_m | spacing_m | regularisation_reference_m | mesh_nodes | collocation_points | lap_s | objective | primal | stationarity | complementarity | multiplier_sign | dynamics | continuity | periodicity | pedal_peak | node_violations | interior_violations | peak_law_error_Nm | max_slip | max_utilisation | min_power_margin_W
+checks/index.csv,18,5,trajectory_id | variant | strategy | file | sha256
+checks/power_check.csv,140,7,trajectory_id | positions | count | min_SOC | peak_drive_kW | min_available_kW | min_margin_kW
+checks/replay/locations.csv,62,12,circuit | trajectory_id | strategy | rank | node_zero_based | start_s | point_zero_based | peak_time_s | s_m | interpolated_Nm | instantaneous_Nm | peak_discrepancy_Nm
+checks/replay/selection.csv,6,7,circuit | trajectory_id | strategy | interior_points | above_50 | nonoverlap | peak_Nm
+checks/replay/summary.csv,12,15,strategy | sample | mode | n | max_slip | max_utilisation | over_one | over_101 | max_rate_Nms | over_rate | wheel_rate_Nms | motor_limit_windows | rear_limit_active | max_dyaw_mradps | max_dvx_mps
+checks/replay/window_pairs.csv,124,23,circuit | trajectory_id | strategy | rank | node_zero_based | start_s | point_zero_based | peak_time_s | s_m | interpolated_Nm | instantaneous_Nm | peak_discrepancy_Nm | integrator_ms | delta_peak_Nm | delta_mae_Nm | yaw_end_diff_radps | yaw_peak_diff_radps | yaw_rms_diff_radps | vx_end_diff_mps | peak_slip_interpolated | peak_slip_recomputed | peak_rate_interpolated | peak_rate_recomputed
+checks/replay/window_responses.csv,372,28,circuit | trajectory_id | strategy | rank | node_zero_based | start_s | point_zero_based | peak_time_s | s_m | interpolated_Nm | instantaneous_Nm | peak_discrepancy_Nm | mode | integrator_ms | slip_max | utilisation_max | min_wheel_load_N | max_wheel_load_N | closure_max | drive_wheel_rate_max_Nms | delta_rate_max_Nms | delta_rate_above_10000 | power_max_kW | active_rear_steps | total_demand_reduced_steps | motor_above_limit_steps | vx_end_mps | yaw_end_radps
+checks/switch_criteria.csv,112,6,trajectory_id | criterion | screen_tolerance | flagged_points | flagged_intervals | peak_excess
+checks/switch_pairs.csv,2,6,interior_constraints | scalar_saving_s | map_saving_s | free_saving_s | scalar_minus_map_s | retention_pct
+checks/switch_runs.csv,8,25,trajectory_id | strategy | interior_constraints | run | iterations | lap_s | objective | primal | stationarity | complementarity | multiplier_sign | dynamics | periodicity | continuity | pedal_peak | law_error_Nm | node_flags | interior_n | interior_flags | interval_flags | peak_utilisation | peak_slip | peak_motor_kW | load_error_N | rate_excess_Nms
+checks/version_circuits.csv,49,8,surface | circuit | stage | equal_s | dry_scalar_s | dry_map_s | free_s | wet_map_s
+checks/version_flags.csv,84,7,circuit | strategy | flagged | intervals | submitted_s | resolved_s | change_s
+checks/version_holdout.csv,7,14,surface | stage | equal_total_s | dry_scalar_total_s | dry_map_total_s | free_total_s | scalar_saving_s | map_saving_s | free_saving_s | dry_map_retention_pct | scalar_minus_map_s | dry_map_minus_free_s | wet_map_saving_s | wet_map_retention_pct
+checks/version_segments.csv,47548,8,circuit | strategy | interval | start_m | end_m | flagged_points | submitted_s | resolved_s
+diagnostics/common_constraints.csv,56,13,trajectory_id | reference_id | surface | circuit | strategy | common_rows | allocation_rows_removed | max_violation | max_change | clock_error_s | objective_change | gap_to_free_s | objective_gap
+diagnostics/comparable_cases.csv,63,12,surface | circuit | strategy | archived_id | current_id | interior_points | original_flagged_points | current_flagged_points | archived_time_s | current_time_s | time_change_s | recalibrated
+diagnostics/conventional.csv,6,13,trajectory_id | circuit | method | lap_time_s | objective | regularisation | max_allocation_error_Nm | hard_mean_difference_Nm | hard_peak_difference_Nm | saving_s | retained_pct | minus_surface_s | objective_minus_surface
+diagnostics/dry_decomposition.csv,20,9,subset | law | archived_nodal_s | archived_law_resolved_s | new_reference_previous_fit_s | new_reference_common_fit_s | constraints_and_resolve_s | new_reference_change_s | calibration_rule_change_s
+diagnostics/dry_step_coefficients.csv,48,4,method | speed_index | demand_index | coefficient
+diagnostics/dry_step_laps.csv,21,20,circuit | method | target_spacing_m | mean_spacing_m | mesh_nodes | collocation_points | lap_time_s | objective | regularisation | max_constraint_violation | max_stationarity | max_complementarity | peak_pedal_product | max_motor_W | max_allocation_error_Nm | clock_error_s | node_flags | interior_flags | saving_s | objective_saving
+diagnostics/full_collocation.csv,70,13,trajectory_id | solver_status | max_constraint_violation | max_stationarity | max_complementarity | dynamics_residual | continuity_residual | periodicity_residual | node_flags | interior_flags | max_pedal_product | allocation_residual_Nm | regularisation
+diagnostics/historical_baseline.csv,28,4,circuit | strategy | lap_time_s | objective
+diagnostics/initialisation.csv,6,8,surface | strategy | main_id | alternative_id | main_s | alternative_s | main_objective | alternative_objective
+diagnostics/initialisation_pairs.csv,5,8,surface | first | second | main_gap_s | alternative_gap_s | shift_s | main_objective_gap | alternative_objective_gap
+diagnostics/interpolation.csv,42,6,trajectory_id | peak_node_Nm | mean_interior_Nm | p95_interior_Nm | peak_interior_Nm | above_50Nm
+diagnostics/interpolation_groups.csv,6,7,surface | strategy | n | mean_Nm | p95_Nm | peak_Nm | above_50Nm
+diagnostics/load_proxy.csv,40,11,surface | subset | condition | n | rear_load_bias_N | rear_load_MAE_N | rear_load_relative_MAE | rear_load_bias_ratio_MAE | rear_load_bias_ratio_p95 | ax_MAE_mps2 | ay_MAE_mps2
+diagnostics/mesh_change.csv,3,7,coarser_m | finer_m | shared_nodes | end_change_s | max_abs_change_s | station_of_max_m | rms_change_s
+diagnostics/mesh_cumulative.csv,2140,6,spacing_m | index | station_m | constant_s | surface_s | cumulative_gap_s
+diagnostics/mesh_low_demand.csv,24,5,spacing_m | method | threshold | low_distance_m | percent
+diagnostics/mesh_pairs.csv,4,7,spacing_m | nodes | interior_points | constant_s | surface_s | constant_minus_surface_s | objective_difference
+diagnostics/original_screen.csv,2,26,sample | laps | flagged_laps | points | full | closure | ellipse | slip | slew | rear_W | front_W | torque | fz | power | use101 | use105 | flagged_intervals | intervals | max_U | max_abs_slip | max_long_N | max_lat_N | max_closure | max_slew | max_front_W | max_rear_W
+diagnostics/regions.csv,1200,18,surface | subset | strategy | cutoff | region | points | arc_m | time_s | equal_time_s | saving_s | arc_faster_pct | drive_Nm | absolute_difference_Nm | aligned_difference_Nm | longitudinal_yaw_Nm | drive_yaw_Nm | inertia_deduction_Nm | rolling_deduction_Nm
+diagnostics/regions_check.csv,70,6,surface | circuit | strategy | time_error_s | max_interval_time_error_s | max_moment_closure_Nm
+diagnostics/reinserted_commands.csv,42,12,trajectory_id | surface | circuit | strategy | nodes | max_change_Nm | mae_change_Nm | max_law_error_Nm | old_max_violation | new_max_violation | bounds_violation | objective_change
+diagnostics/yaw_balance.csv,70,7,trajectory_id | n | peak_aligning_Nm | peak_force_moment_Nm | peak_yaw_residual_Nm | rms_yaw_residual_Nm | peak_endpoint_error_radps
+results/matched_factor_check.csv,100,8,surface | factor | gain | subset | n | MAE_Nm | RMSE_Nm | q95_abs_Nm
+results/matched_inputs.csv,60,17,surface | subset | strategy | n | MAE_before_motor_limits_Nm | MAE_Nm | RMSE_Nm | p95_abs_error_Nm | weighted_MAE_Nm | mean_error_Nm | limited_fraction | ratio_beyond_one_fraction | outside_calibration_hull_fraction | p05_gain | median_gain | p95_gain | mean_abs_leave_one_prediction_change_Nm
+results/summary.csv,30,10,surface | subset | strategy | time_s | saving_s | gain_pct | retained_pct | gap_to_free_s | objective_s | objective_saving_s
+results/surface_transfer.csv,70,11,surface | circuit | circuit_role | case | strategy | calibration | lap_time_s | objective | trajectory_id | saving_vs_equal_s | rear_free_saving_retained_pct
+trajectories/index.csv,70,7,trajectory_id | file | circuit | mesh_nodes | collocation_points | lap_time_s | sha256
+validation/actuator.csv,9,8,case | n | mae_nm | rms_nm | instant_max_nm | max_slip | rate_active_pct | yaw_end_rms_radps
+validation/actuator_windows.csv,3429,10,circuit | trajectory_id | start_s | case | mae_nm | rms_nm | instant_max_nm | max_slip | rate_steps | yaw_end_difference_radps
+validation/dry_complete_windows.csv,2667,9,circuit | trajectory_id | start_s | model | policy | bias_mae_nm | rms_to_lap_radps | rms_to_reference_radps | speed_rms_to_lap_mps
+validation/dry_windows.csv,7,8,model | policy | road | complete | bias_mae_nm | rms_to_lap_radps | rms_to_reference_radps | speed_rms_to_lap_mps
+validation/first_crossings.csv,13335,8,model | policy | road | circuit | trajectory_id | start_s | first_exceedance_ms | within_limit
+validation/integration_check.csv,5,6,model | road | n | tick_1ms | tick_half_ms | changed
+validation/paired_crossings.csv,30,7,model | road | other_policy | both | map_only | other_only | neither
+validation/smooth_comparison.csv,5,8,model | road | n | both_complete | event_diff | time_or_event_diff | driver_yaw_rmse_change_radps | common_yaw_rmse_change_radps
+validation/window_counts.csv,35,11,model | policy | road | n | cross_any | cross_by_200ms | minimum_ms | p50_ms | min_fz | max_fz | max_closure
+validation/yaw_switch_points.csv,1905,11,model | road | circuit | trajectory_id | start_s | original_ms | smooth_ms | driver_yaw_hard_mse | driver_yaw_smooth_mse | common_yaw_hard_mse | common_yaw_smooth_mse
+vehicle/circle.csv,30,16,kind | case | surface | sign | strategy | setting | step_ms | target_g | plane_deg | carsim_deg | error_deg | speed_error_mps | radius_error_m | plane_beta_deg | carsim_beta_deg | matched
+vehicle/circle_summary.csv,3,6,setting | surface | attempted | matched | rms_deg | max_deg
+vehicle/input_checks.csv,62,14,kind | number | setting | step_ms | road | torque_error_Nm | angle_cmd_error_rad | actual_angle_error_deg | brake_Nm | first_limit_ms | min_load_N | max_slip | motor_peak_kW | peak_motor_Nm
+vehicle/per_direction.csv,160,13,kind | case | surface | sign | strategy | setting | step_ms | signal | rmse | mean | peak | plane_end | carsim_end
+vehicle/plane_checks.csv,62,13,kind | case | step_ms | surface | policy | replay_difference | closure | max_ellipse | first_limit_ms | min_load_N | max_slip | motor_peak_kW | peak_motor_Nm
+vehicle/pooled.csv,80,15,kind | surface | strategy | setting | step_ms | signal | rmse | bias | peak | plane_end | carsim_end | end_diff_pct | plane_increment | carsim_increment | increment_diff_pct
+vehicle/resolution.csv,33,5,kind | setting | signal | measure | max_change
